@@ -1,0 +1,21 @@
+{
+  "name": "Olist Analytics - Teal & Charcoal",
+  "dataColors": [
+    "#168C8C",
+    "#263238",
+    "#F2B84B",
+    "#6C8EBF",
+    "#43A047",
+    "#8E6C9F",
+    "#E07A5F",
+    "#607D8B",
+    "#AAB2BD",
+    "#2A9D8F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#263238",
+  "tableAccent": "#168C8C",
+  "good": "#43A047",
+  "neutral": "#F2B84B",
+  "bad": "#E07A5F"
+}

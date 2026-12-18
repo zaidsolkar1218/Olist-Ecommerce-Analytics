@@ -1,0 +1,157 @@
+# ==============================================================================
+# Olist E-Commerce Analytics — .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Project Data (Olist Dataset)
+# ------------------------------------------------------------------------------
+# Raw and processed Olist CSV files are kept locally.
+# Processed datasets can be regenerated using the project notebooks.
+data/raw/
+/data/processed/*.csv
+
+# ------------------------------------------------------------------------------
+# Python Virtual Environments
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+venv.bak/
+env.bak/
+
+# ------------------------------------------------------------------------------
+# Python Cache & Bytecode
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ------------------------------------------------------------------------------
+# Python Build, Packaging & Distribution Artifacts
+# ------------------------------------------------------------------------------
+build/
+dist/
+eggs/
+.eggs/
+sdist/
+wheels/
+share/python-wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ------------------------------------------------------------------------------
+# Jupyter Notebook Checkpoints
+# ------------------------------------------------------------------------------
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------------------------
+# Logs & Temporary Files
+# ------------------------------------------------------------------------------
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# ------------------------------------------------------------------------------
+# MySQL Temporary, Log & Backup Files
+# ------------------------------------------------------------------------------
+*.err
+*.pid
+*.slow
+*.ibd
+*.ibtmp
+*.frm
+*.MYD
+*.MYI
+ibdata*
+ib_logfile*
+mysql-bin.*
+*-relay-bin.*
+*.mwb.bak
+*.sql.bak
+*.sql.gz
+*.dump
+dump.sql
+*_backup.sql
+/sql/workbench_history/
+
+# ------------------------------------------------------------------------------
+# Power BI Temporary, Cache & Recovery Files
+# ------------------------------------------------------------------------------
+# Note: Final .pbix reports (and theme .json files) are intentionally NOT ignored.
+~$*.pbix
+~*.pbix
+*.pbix.tmp
+*.pbix.bak
+*.pbix.lock
+*.pbix~
+*.pbip.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+AutoRecovery/
+TemporaryBackupFiles/
+
+# ------------------------------------------------------------------------------
+# IDE & Editor Files
+# ------------------------------------------------------------------------------
+# VS Code
+.vscode/
+*.code-workspace
+.history/
+
+# JetBrains (PyCharm, DataGrip, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Editor swap & backup files
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# Operating System Generated Files
+# ------------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+.Trash-*

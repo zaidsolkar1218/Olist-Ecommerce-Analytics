@@ -1,0 +1,108 @@
+﻿2026-11-07 | 04:20:56 | CREATE DATABASE olist_ecommerce
+2026-11-07 | ~ | USE olist_ecommerce
+2026-11-07 | 04:21:49 | USE olist_ecommerce
+2026-11-07 | ~ | CREATE TABLE customers (
+2026-11-07 | ~ | CREATE TABLE geolocation (
+2026-11-07 | ~ | CREATE TABLE orders (
+2026-11-07 | ~ | CREATE TABLE products (
+2026-11-07 | ~ | CREATE TABLE sellers (
+2026-11-07 | ~ | CREATE TABLE order_items (
+2026-11-07 | ~ | CREATE TABLE order_payments (
+2026-11-07 | ~ | CREATE TABLE order_reviews (
+2026-11-07 | 04:22:20 | USE olist_ecommerce
+2026-11-07 | ~ | SELECT
+2026-11-07 | 04:25:05 | CREATE DATABASE olist_ecommerce
+2026-11-07 | 04:25:08 | USE olist_ecommerce
+2026-11-07 | ~ | CREATE TABLE customers (
+2026-11-07 | 04:25:10 | USE olist_ecommerce
+2026-11-07 | ~ | SELECT
+2026-11-07 | 04:58:24 | SELECT COUNT(*) AS total_customers
+2026-11-07 | 20:31:04 | USE olist_ecommerce
+2026-11-07 | ~ | TRUNCATE TABLE geolocation
+2026-11-07 | 20:31:19 | CREATE TABLE geolocation_zip (
+2026-11-07 | 20:31:47 | SELECT COUNT(*) AS remaining_records
+2026-11-07 | 20:46:22 | SELECT COUNT(*) AS total_records
+2026-11-07 | 20:46:30 | SELECT COUNT(*) AS remaining_records
+2026-11-07 | 20:47:08 | SELECT COUNT(*) AS currently_loaded_records
+2026-11-07 | 20:47:14 | SELECT COUNT(*) AS remaining_records
+2026-11-07 | 23:53:55 | SELECT COUNT(*) AS loaded_records
+2026-11-07 | 23:58:17 | SELECT
+2026-11-07 | 23:58:40 | LOAD DATA LOCAL INFILE
+2026-11-07 | 23:59:26 | SELECT COUNT(*) AS total_records
+2026-11-07 | ~ | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:03:27 | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:03:32 | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:03:35 | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:03:38 | SELECT 'customers' AS table_name, COUNT(*) AS total_records
+2026-11-07 | 00:04:49 | SELECT COUNT(*) AS total_reviews
+2026-11-07 | 00:05:16 | SELECT
+2026-11-07 | 00:07:29 | SELECT COUNT(*) AS total_reviews
+2026-11-07 | ~ | SELECT
+2026-11-07 | ~ | SELECT
+2026-11-07 | 00:08:38 | SELECT
+2026-11-07 | 00:09:45 | SELECT
+2026-11-07 | 00:12:01 | CREATE TABLE order_reviews_staging LIKE order_reviews
+2026-11-07 | 00:12:09 | SHOW TABLES LIKE 'order_reviews_staging'
+2026-11-07 | 00:12:55 | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:13:09 | SELECT COUNT(*) AS staging_reviews
+2026-11-07 | 00:18:16 | SELECT COUNT(*) FROM order_reviews
+2026-11-07 | 00:19:02 | SHOW CREATE TABLE order_reviews
+2026-11-07 | 00:20:04 | SELECT review_id, order_id
+2026-11-07 | 00:23:20 | CREATE TABLE order_reviews_check LIKE order_reviews
+2026-11-07 | 00:24:32 | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:24:52 | SELECT COUNT(*) AS imported_rows
+2026-11-07 | 00:25:47 | TRUNCATE TABLE order_reviews_check
+2026-11-07 | 00:27:10 | TRUNCATE TABLE order_reviews_check
+2026-11-07 | ~ | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:27:23 | SELECT COUNT(*) FROM order_reviews_check
+2026-11-07 | 00:31:07 | TRUNCATE TABLE order_reviews_check
+2026-11-07 | ~ | LOAD DATA LOCAL INFILE
+2026-11-07 | 00:31:26 | SELECT COUNT(*) AS total_rows
+2026-11-07 | ~ | TRUNCATE TABLE order_reviews
+2026-11-07 | ~ | INSERT INTO order_reviews
+2026-11-07 | 00:32:13 | SELECT COUNT(*) AS zero_dates
+2026-11-07 | 00:32:31 | SELECT review_id, order_id,
+2026-11-07 | 00:33:21 | UPDATE order_reviews_check
+2026-11-07 | 00:33:29 | INSERT INTO order_reviews
+2026-11-07 | 00:33:36 | SELECT COUNT(*) FROM order_reviews
+2026-11-07 | 00:34:29 | USE olist_ecommerce
+2026-11-07 | ~ | SELECT 'customers' AS table_name, COUNT(*) AS total_rows FROM customers
+2026-11-07 | 00:35:38 | SELECT
+2026-11-07 | 00:35:58 | CREATE OR REPLACE VIEW vw_order_performance AS
+2026-11-07 | 00:36:09 | SELECT *
+2026-11-07 | 00:36:59 | CREATE OR REPLACE VIEW vw_monthly_orders AS
+2026-11-07 | 00:37:06 | SELECT *
+2026-11-07 | 00:38:06 | CREATE OR REPLACE VIEW vw_payment_analysis AS
+2026-11-07 | 00:38:13 | SELECT *
+2026-11-07 | 00:38:53 | CREATE OR REPLACE VIEW vw_category_sales AS
+2026-11-07 | 00:38:59 | SELECT *
+2026-11-07 | 00:39:26 | CREATE OR REPLACE VIEW vw_state_performance AS
+2026-11-07 | 00:39:36 | SELECT *
+2026-11-07 | 00:40:12 | CREATE OR REPLACE VIEW vw_review_analysis AS
+2026-11-07 | 00:40:21 | SELECT *
+2026-11-07 | 00:40:44 | CREATE OR REPLACE VIEW vw_delivery_performance AS
+2026-11-07 | 00:40:52 | SELECT *
+2026-11-07 | 00:41:20 | CREATE OR REPLACE VIEW vw_revenue_overview AS
+2026-11-07 | 00:41:30 | SELECT * FROM vw_revenue_overview
+2026-11-07 | 00:42:04 | CREATE OR REPLACE VIEW vw_customer_purchase_behavior AS
+2026-11-07 | 00:42:12 | SELECT
+2026-11-07 | 00:42:48 | CREATE OR REPLACE VIEW vw_seller_performance AS
+2026-11-07 | 00:42:55 | SELECT *
+2026-11-07 | 00:43:25 | CREATE OR REPLACE VIEW vw_order_value AS
+2026-11-07 | 00:43:35 | SELECT
+2026-11-07 | 00:44:11 | CREATE OR REPLACE VIEW vw_review_delivery AS
+2026-11-07 | 00:44:20 | SELECT *
+2026-11-07 | 00:53:36 | CREATE OR REPLACE VIEW vw_review_delivery AS
+2026-11-07 | 00:53:44 | SELECT *
+2026-11-07 | 00:54:10 | SELECT
+2026-11-07 | 00:54:38 | CREATE OR REPLACE VIEW vw_monthly_revenue AS
+2026-11-07 | 00:54:45 | SELECT *
+2026-11-07 | 00:55:13 | SELECT
+2026-11-07 | 00:55:51 | CREATE OR REPLACE VIEW vw_business_kpis AS
+2026-11-07 | 00:55:57 | SELECT * FROM vw_business_kpis
+2026-11-07 | 00:56:29 | CREATE OR REPLACE VIEW vw_revenue_overview AS
+2026-11-07 | 00:56:35 | SELECT * FROM vw_revenue_overview
+2026-11-07 | 00:57:51 | USE olist_ecommerce
+2026-12-17 | 18:48:23 | SELECT COUNT(*) AS total_geolocation_records
+2026-12-18 | 00:03:23 | USE olist_ecommerce
+2026-12-18 | ~ | LOAD DATA LOCAL INFILE
