@@ -1,153 +1,207 @@
 # Olist E-Commerce Analytics
 
-An end-to-end data analytics and business intelligence project built using the Brazilian E-Commerce Public Dataset by Olist. The project transforms raw marketplace data into validated analytical datasets, develops SQL business analysis, and presents actionable insights through an interactive Power BI dashboard.
+An end-to-end Brazilian e-commerce analytics project exploring sales performance, customer purchasing behavior, product categories, payment methods, seller performance, and delivery operations using **Python, MySQL, SQL, and Power BI**.
 
-## Project Overview
+The project transforms raw e-commerce data into clean analytical datasets, reusable SQL views, and an interactive Power BI dashboard to uncover meaningful business insights.
 
-This project analyzes Brazilian e-commerce operations to understand sales performance, customer purchasing behavior, product trends, payment preferences, seller performance, delivery operations, and customer satisfaction.
+---
 
-The workflow covers data preparation, data quality assessment, financial reconciliation, SQL analysis, KPI development, and interactive dashboard creation.
+## 📊 Power BI Dashboard Preview
 
-## Business Objectives
+### 1. Home
+![Home Dashboard](images/Home.png)
 
-- Analyze overall sales and revenue performance.
+### 2. Executive Overview
+![Executive Overview](images/executive-overview.png)
+
+### 3. Sales & Product Analysis
+![Sales & Product Analysis](images/sales-product-analysis.png)
+
+### 4. Customer & Delivery Analysis
+![Customer & Delivery Analysis](images/customer-delivery-analysis.png)
+
+---
+
+## 🎯 Project Objectives
+
+- Analyze overall e-commerce sales and order performance.
 - Identify top-performing product categories and sellers.
 - Understand customer purchasing and repeat-purchase behavior.
-- Evaluate customer payment preferences.
-- Measure delivery performance and identify operational issues.
-- Analyze customer reviews and satisfaction.
-- Compare product revenue across Brazilian states.
-- Develop business insights to support data-driven decisions.
+- Evaluate payment methods and order values.
+- Measure delivery performance and on-time delivery.
+- Explore the relationship between delivery experience and customer reviews.
+- Perform data cleaning, validation, and financial reconciliation.
+- Build an interactive Power BI dashboard for business reporting.
 
-## Technology Stack
+---
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Data cleaning, transformation, and validation |
-| Pandas | Data manipulation and analysis |
-| Jupyter Notebook | Data exploration and documentation |
+| Python | Data cleaning, preprocessing, and analysis |
+| Pandas | Data manipulation and transformation |
+| Jupyter Notebook | Exploratory data analysis and documentation |
 | MySQL | Relational database management |
-| SQL | Data validation and business analysis |
+| SQL | Data validation, analysis, and reusable views |
 | Power BI | Interactive dashboard development |
-| DAX | KPI calculations and analytical measures |
-| Git & GitHub | Version control and project documentation |
+| DAX | Business metrics and calculations |
+| Git & GitHub | Version control and project management |
 
-## Dataset
+---
 
-**Source:** [Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+## 📁 Dataset Overview
 
-The project uses nine CSV files containing customer, order, product, payment, review, seller, and geolocation information.
+The project uses the **Brazilian E-Commerce Public Dataset by Olist**, containing information about orders, customers, products, sellers, payments, reviews, and geographical locations.
 
-| Dataset | Records |
-|---|---:|
-| Customers | 99,441 |
-| Geolocation | 1,000,163 |
-| Orders | 99,441 |
-| Order Items | 112,650 |
-| Payments | 103,886 |
-| Reviews | 99,224 |
-| Products | 32,951 |
-| Sellers | 3,095 |
-| Category Translations | 71 |
+The dataset consists of nine CSV files:
 
-## Data Cleaning and Validation
+| Dataset | Records | Columns |
+|---|---:|---:|
+| Customers | 99,441 | 5 |
+| Geolocation | 1,000,163 | 5 |
+| Order Items | 112,650 | 7 |
+| Order Payments | 103,886 | 5 |
+| Order Reviews | 99,224 | 7 |
+| Orders | 99,441 | 8 |
+| Products | 32,951 | 9 |
+| Sellers | 3,095 | 4 |
+| Category Translation | 71 | 2 |
 
-Python and Pandas were used to clean, transform, and validate the raw datasets before analytical processing.
+**Dataset source:** [Brazilian E-Commerce Public Dataset by Olist – Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-### Key Activities
+---
 
+## 🧹 Data Cleaning & Preparation
+
+Data preparation was performed using Python and Pandas across multiple Jupyter notebooks.
+
+### Key cleaning activities
+
+- Inspected dataset structures, data types, missing values, and duplicates.
 - Removed 261,831 exact duplicate geolocation records.
-- Aggregated geolocation information into 19,011 ZIP-code prefixes.
-- Identified invalid geographic coordinates and potential state inconsistencies.
+- Created a cleaned geolocation dataset containing 738,332 records.
+- Flagged invalid coordinates and geographical inconsistencies.
+- Translated product category names into English.
 - Investigated missing review titles and messages.
-- Checked duplicate review-order combinations.
-- Identified inconsistent order timestamps and delivery records.
-- Flagged zero-value payments and invalid installment records.
-- Validated product attributes and English category translations.
-- Checked referential integrity across datasets.
-- Created a consolidated order-item fact table.
-- Aggregated payment and review information at order level.
-- Reconciled order-item values against payment records.
+- Identified duplicate review IDs.
+- Validated order timestamps and delivery sequences.
+- Identified unusual payment values and installment records.
+- Standardized and exported cleaned datasets for analytical use.
 
-### Financial Reconciliation
+### Data Quality Findings
 
-Order-item-level reconciliation was performed to compare item and freight values against corresponding payment records.
+| Data Quality Check | Finding |
+|---|---:|
+| Duplicate geolocation records removed | 261,831 |
+| Invalid-coordinate flags | 27 |
+| Geolocation state-conflict flags | 572 |
+| Likely geolocation state errors | 8 |
+| Missing review titles | 87,656 |
+| Missing review messages | 58,247 |
+| Duplicate review ID rows | 1,603 |
+| Delivered orders missing timestamps | 23 |
+| Carrier-before-approval records | 1,359 |
+| Delivery-before-carrier records | 23 |
+
+These findings were investigated and flagged rather than blindly modifying potentially meaningful source records.
+
+---
+
+## 🔍 Financial Reconciliation
+
+An important part of the project was validating financial consistency between order items, payments, and order-level totals.
+
+### Order Item Reconciliation
 
 | Reconciliation Result | Records |
 |---|---:|
 | Matched | 111,158 |
-| Amount Mismatch | 1,489 |
-| Item Only | 3 |
-| **Total** | **112,650** |
+| Amount mismatch | 1,489 |
+| Item only | 3 |
 
-The reconciliation also identified differences by severity, distinguishing exact matches, one-cent differences, and larger discrepancies.
+Among the matched records, 921 had a one-cent difference and 568 had differences greater than one cent.
 
-Order-level reconciliation was performed separately to investigate payment-only records, amount mismatches, and item-only records.
+### Order-Level Reconciliation
 
-## SQL Analysis
+| Reconciliation Result | Records |
+|---|---:|
+| Matched | 98,089 |
+| Payment only | 775 |
+| Amount mismatch | 576 |
+| Item only | 1 |
 
-MySQL was used to organize the analytical datasets and develop 14 business-focused SQL views.
+The amount mismatches included both one-cent and larger differences. Payment-only records were investigated in relation to order status and payment availability.
+
+---
+
+## 🗄️ SQL Analysis
+
+MySQL was used to organize the cleaned data and develop reusable analytical views.
+
+The project includes SQL scripts for:
+
+1. Database setup
+2. Table creation
+3. Data validation
+4. Data quality checks
+5. Analytical view creation
+6. Business insights
 
 ### Analytical Views
 
-1. `vw_business_kpis`
-2. `vw_category_sales`
-3. `vw_customer_purchase_behavior`
-4. `vw_delivery_performance`
-5. `vw_monthly_orders`
-6. `vw_monthly_revenue`
-7. `vw_order_performance`
-8. `vw_order_value`
-9. `vw_payment_analysis`
-10. `vw_revenue_overview`
-11. `vw_review_analysis`
-12. `vw_review_delivery`
-13. `vw_seller_performance`
-14. `vw_state_performance`
+A total of 14 reusable SQL views were created:
 
-These views support KPI reporting, sales analysis, customer behavior analysis, payment analysis, seller comparisons, and delivery performance evaluation.
+- `vw_business_kpis`
+- `vw_category_sales`
+- `vw_customer_purchase_behavior`
+- `vw_delivery_performance`
+- `vw_monthly_orders`
+- `vw_monthly_revenue`
+- `vw_order_performance`
+- `vw_order_value`
+- `vw_payment_analysis`
+- `vw_revenue_overview`
+- `vw_review_analysis`
+- `vw_review_delivery`
+- `vw_seller_performance`
+- `vw_state_performance`
 
-## Key Business Findings
+These views support reporting and business analysis across different dimensions of the e-commerce business.
 
-### Overall Business Performance
+---
+
+## 📈 Key Business Metrics
+
+The analysis produced the following metrics:
 
 | Metric | Result |
 |---|---:|
 | Total Orders | 99,441 |
 | Unique Customers | 96,096 |
-| Total Order Items | 112,650 |
-| Product Revenue | R$13.59M |
-| Freight Revenue | R$2.25M |
-| Product + Freight Value | R$15.84M |
+| Total Items Sold | 112,650 |
+| Product Revenue | R$13,591,643.70 |
+| Freight Revenue | R$2,251,909.54 |
+| Total Sales Value | R$15,843,553.24 |
 | Average Delivery Time | 12.50 days |
-| Average Review Score | 4.09 / 5 |
 | On-Time Delivery Rate | 91.88% |
-| Repeat Customer Share | 3.12% |
+| Average Review Score | 4.09 |
+| Repeat Customers | 2,997 |
 
-*Product revenue, freight revenue, and product-plus-freight value are reported separately to maintain financial clarity.*
+*Note: Payment value is analyzed separately from item and freight sales value because the two totals do not reconcile perfectly.*
 
-### Additional Insights
+---
 
-- Health & Beauty was the highest-revenue product category.
-- São Paulo generated the highest state-level product revenue.
-- Credit cards were the dominant payment method.
-- 77.07% of reviews received 4 or 5 stars.
-- November 2017 recorded the highest monthly product revenue.
-- Orders with higher review scores had shorter average delivery times. This indicates an association, not proof of causation.
-- The repeat-customer share highlights an opportunity to improve customer retention and encourage repeat purchases.
+## 📊 Power BI Dashboard
 
-## Power BI Dashboard
-
-An interactive Power BI dashboard was developed to present the analytical findings across four pages.
+The final Power BI report contains four pages designed to provide an overview of business performance and detailed operational insights.
 
 ### Page 1 — Home
-
-- Project introduction and overview.
-- Navigation cards for the three analytical dashboard pages.
-- Simple and consistent report navigation.
+- Project introduction
+- Dashboard navigation
+- Overview of the analytical report
 
 ### Page 2 — Executive Overview
-
 - Total Orders
 - Unique Customers
 - Total Items Sold
@@ -155,17 +209,15 @@ An interactive Power BI dashboard was developed to present the analytical findin
 - Average Review Score
 - Monthly Product Revenue Trend
 - Monthly Orders Trend
-- Top 10 Product Categories by Product Revenue
-- Top 10 Brazilian States by Product Revenue
+- Top 10 Product Categories
+- Top 10 Brazilian States
 
 ### Page 3 — Sales & Product Analysis
-
 - Payment Method Distribution
 - Order Value Distribution
 - Top 10 Sellers by Product Revenue
 
 ### Page 4 — Customer & Delivery Analysis
-
 - Average Delivery Time
 - On-Time Delivery Percentage
 - Average Review Score
@@ -175,9 +227,11 @@ An interactive Power BI dashboard was developed to present the analytical findin
 - Review Score Distribution
 - Order Status Distribution
 
-The dashboard includes KPI cards, trend charts, category comparisons, distribution charts, and interactive page navigation.
+The report uses a consistent visual theme, KPI cards, charts, and navigation elements to make the analysis easy to explore.
 
-## Project Structure
+---
+
+## 📂 Project Structure
 
 ```text
 Olist-Ecommerce-Analytics/
@@ -186,6 +240,17 @@ Olist-Ecommerce-Analytics/
 │   ├── raw/
 │   ├── processed/
 │   └── exports/
+│       └── README.md
+│
+├── images/
+│   ├── Home.png
+│   ├── executive-overview.png
+│   ├── sales-product-analysis.png
+│   └── customer-delivery-analysis.png
+│
+├── powerbi/
+│   ├── Olist_Ecommerce_Analytics_Dashboard.pbix
+│   └── Olist_Analytics_Theme.json
 │
 ├── scripts/
 │   ├── create_geolocation_zip.py
@@ -198,46 +263,115 @@ Olist-Ecommerce-Analytics/
 │   ├── 04_data_quality_checks.sql
 │   ├── 05_analysis_views.sql
 │   ├── 06_business_insights.sql
-│   ├── olist_query_index.txt
-│   └── workbench_history/
-│
-├── powerbi/
-│   ├── Olist_Ecommerce_Analytics_Dashboard.pbix
-│   └── Olist_Analytics_Theme.json
+│   └── olist_query_index.txt
 │
 ├── 01_data_inspection.ipynb
 ├── 02_data_cleaning.ipynb
 ├── 03_final_data_cleaning.ipynb
+│
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## Skills Demonstrated
-
-- Data Cleaning and Transformation
-- Python and Pandas
-- Exploratory Data Analysis
-- SQL and Relational Database Management
-- Data Quality Assessment
-- Financial Reconciliation
-- Business Analysis
-- KPI Development
-- DAX and Power BI
-- Data Visualization
-- Business Intelligence
-- Analytical Problem Solving
-
-## Project Status
-
-**Completed:** Data cleaning, transformation, validation, financial reconciliation, SQL analysis, and interactive Power BI dashboard development.
-
-The project demonstrates an end-to-end analytics workflow, from raw data preparation to business intelligence reporting.
-
-## Dataset Source
-
-[Brazilian E-Commerce Public Dataset by Olist — Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+**Note:** Raw and processed CSV datasets are excluded from GitHub to keep the repository lightweight. Download the original dataset from Kaggle to reproduce the project.
 
 ---
 
-*Developed as an end-to-end data analytics and business intelligence portfolio project.*
+## 🚀 How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/zaidsolkar1218/Olist-Ecommerce-Analytics.git
+cd Olist-Ecommerce-Analytics
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Download the Dataset
+
+Download the Brazilian E-Commerce Public Dataset by Olist from Kaggle and place the original CSV files inside:
+
+```text
+data/raw/
+```
+
+### 5. Run the Notebooks
+
+Open the project in VS Code or Jupyter Notebook and execute the notebooks in sequence:
+
+1. `01_data_inspection.ipynb`
+2. `02_data_cleaning.ipynb`
+3. `03_final_data_cleaning.ipynb`
+
+### 6. Set Up MySQL
+
+Execute the SQL scripts in order using MySQL Workbench:
+
+1. `01_database_setup.sql`
+2. `02_table_creation.sql`
+3. Import the cleaned datasets into the corresponding tables.
+4. `03_data_validation.sql`
+5. `04_data_quality_checks.sql`
+6. `05_analysis_views.sql`
+7. `06_business_insights.sql`
+
+### 7. Open the Power BI Dashboard
+
+Open:
+
+```text
+powerbi/Olist_Ecommerce_Analytics_Dashboard.pbix
+```
+
+If necessary, configure the data source connections for your local MySQL environment.
+
+---
+
+## 💡 Skills Demonstrated
+
+- Exploratory Data Analysis (EDA)
+- Data Cleaning and Preprocessing
+- Data Quality Assessment
+- Duplicate and Missing Value Analysis
+- Financial Reconciliation
+- Python and Pandas
+- MySQL Database Management
+- SQL Joins, Aggregations, and Analytical Views
+- Business Intelligence and Reporting
+- Power BI Dashboard Development
+- DAX Measures and KPI Development
+- Data Visualization
+- Git and GitHub
+
+---
+
+## 👨‍💻 Author
+
+**Zaid Naseer Solkar**
+
+B.Tech — Computer Science and Engineering (Data Science)
+
+- GitHub: [@zaidsolkar1218](https://github.com/zaidsolkar1218)
+- Project Repository: [Olist E-Commerce Analytics](https://github.com/zaidsolkar1218/Olist-Ecommerce-Analytics)
+
+---
+
+*This project was developed as a data analytics portfolio project to demonstrate practical skills in Python, SQL, data quality, business analysis, and Power BI.*
